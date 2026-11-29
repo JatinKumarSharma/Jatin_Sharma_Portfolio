@@ -1,4 +1,4 @@
-import { get, list, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { promises as fs } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -70,17 +70,45 @@ function clientKey(req: RequestLike): string {
   return createHash("sha256").update(value).digest("hex").slice(0, 24);
 }
 
-function rateLimited(key: string): boolean {
+async function rateLimited(key: string): Promise<boolean> {
   const now = Date.now();
-  const recent = (requestWindows.get(key) ?? []).filter(
-    (timestamp) => now - timestamp < RATE_WINDOW_MS,
-  );
+  let recent: number[] = [];
+
+  if (blobStoreEnabled()) {
+    try {
+      const result = await get(`portfolio-rate-limits/${key}.json`, {
+        access: "private",
+        useCache: false,
+      });
+      if (result && result.statusCode === 200 && result.stream) {
+        const parsed: unknown = JSON.parse(await streamToString(result.stream));
+        if (Array.isArray(parsed)) {
+          recent = parsed.filter((value): value is number => typeof value === "number");
+        }
+      }
+    } catch {
+      recent = [];
+    }
+  } else {
+    recent = requestWindows.get(key) ?? [];
+  }
+
+  recent = recent.filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
   if (recent.length >= RATE_LIMIT) {
-    requestWindows.set(key, recent);
+    if (!blobStoreEnabled()) requestWindows.set(key, recent);
     return true;
   }
+
   recent.push(now);
-  requestWindows.set(key, recent);
+  if (blobStoreEnabled()) {
+    await put(`portfolio-rate-limits/${key}.json`, JSON.stringify(recent), {
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: false,
+    });
+  } else {
+    requestWindows.set(key, recent);
+  }
   return false;
 }
 
@@ -257,8 +285,76 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     return;
   }
 
+  if (method === "DELETE") {
+    const expected = process.env.PORTFOLIO_CONTACTS_EXPORT_TOKEN;
+    if (!expected) {
+      send(res, 503, { error: "Structured export is not configured." });
+      return;
+    }
+    const supplied = req.headers["x-portfolio-export-token"];
+    if (typeof supplied !== "string" || !safeEqual(supplied, expected)) {
+      send(res, 401, { error: "Export token rejected." });
+      return;
+    }
+
+    const url = new URL(req.url ?? "/", "http://localhost");
+    const id = url.searchParams.get("id");
+    const olderThanDays = Number(url.searchParams.get("older_than_days") ?? "30");
+
+    try {
+      if (id) {
+        await del(blobPath(id));
+        send(res, 200, { ok: true, deleted: 1 });
+        return;
+      }
+
+      if (!blobStoreEnabled()) {
+        send(res, 501, { error: "Cleanup requires durable blob storage." });
+        return;
+      }
+
+      const cutoff = Date.now() - olderThanDays * 24 * 60 * 60 * 1000;
+      const ids: string[] = [];
+      let cursor: string | undefined;
+      do {
+        const page = await list({
+          prefix: `${CONTACT_BLOB_PREFIX}/`,
+          cursor,
+          limit: 1000,
+        });
+        for (const blob of page.blobs) {
+          try {
+            const result = await get(blob.url, {
+              access: "private",
+              useCache: false,
+            });
+            if (!result || result.statusCode !== 200 || !result.stream) continue;
+            const parsed: unknown = JSON.parse(await streamToString(result.stream));
+            if (
+              isContactRecord(parsed) &&
+              Date.parse(parsed.received_at) < cutoff
+            ) {
+              ids.push(parsed.id);
+            }
+          } catch {
+            // Skip unreadable blobs.
+          }
+        }
+        cursor = page.hasMore ? page.cursor : undefined;
+      } while (cursor);
+
+      if (ids.length > 0) {
+        await del(ids.map(blobPath));
+      }
+      send(res, 200, { ok: true, deleted: ids.length });
+    } catch {
+      send(res, 500, { error: "Cleanup unavailable." });
+    }
+    return;
+  }
+
   if (method !== "POST") {
-    res.setHeader("Allow", "GET, POST");
+    res.setHeader("Allow", "GET, POST, DELETE");
     send(res, 405, { error: "Method not allowed." });
     return;
   }
@@ -269,7 +365,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     return;
   }
 
-  if (rateLimited(clientKey(req))) {
+  if (await rateLimited(clientKey(req))) {
     send(res, 429, { error: "Too many submissions. Try again later." });
     return;
   }

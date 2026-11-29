@@ -14,6 +14,15 @@ Required Vercel environment variables:
 
 No contact submissions are committed to this repository.
 
+## Development
+
+- Node.js >= 20 (see `.nvmrc`).
+- `npm install`, `npm run dev` for local dev, `npm run build`, `npm run lint`, `npm test`.
+
+## CI
+
+GitHub Actions runs lint + build on push/PR to `main` (`.github/workflows/ci.yml`).
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

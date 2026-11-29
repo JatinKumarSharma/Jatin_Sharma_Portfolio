@@ -89,9 +89,22 @@ function text(value: unknown, max: number): string {
 }
 
 async function readBody(req: RequestLike): Promise<unknown> {
-  if (req.body !== undefined) return req.body;
+  if (req.body !== undefined) {
+    const serialized =
+      typeof req.body === "string" ? req.body : JSON.stringify(req.body);
+    if (Buffer.byteLength(serialized, "utf8") > MAX_BODY_BYTES) {
+      throw new Error("body_too_large");
+    }
+    return req.body;
+  }
   const chunks: Buffer[] = [];
-  for await (const chunk of req) chunks.push(Buffer.from(chunk));
+  let total = 0;
+  for await (const chunk of req) {
+    const buffer = Buffer.from(chunk);
+    total += buffer.byteLength;
+    if (total > MAX_BODY_BYTES) throw new Error("body_too_large");
+    chunks.push(buffer);
+  }
   const raw = Buffer.concat(chunks).toString("utf8");
   return raw ? JSON.parse(raw) : {};
 }
@@ -264,7 +277,11 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
   let payload: unknown;
   try {
     payload = await readBody(req);
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === "body_too_large") {
+      send(res, 413, { error: "Submission is too large." });
+      return;
+    }
     send(res, 400, { error: "Submission must be valid JSON." });
     return;
   }
@@ -307,7 +324,15 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
 
   try {
     await appendRecord(contactsFilePath(), record);
-  } catch {
+    console.info("contact_submission_recorded", {
+      id: record.id,
+      received_at: record.received_at,
+    });
+  } catch (error) {
+    console.error("contact_submission_failed", {
+      id: record.id,
+      error: error instanceof Error ? error.message : String(error),
+    });
     send(res, 500, { error: "Submission could not be recorded." });
     return;
   }

@@ -3,6 +3,17 @@
 React + TypeScript + Vite portfolio for AI/data evaluation and agentic engineering work.
 Evaluation methodology and versioned results: [EVALUATION_FRAMEWORK.md](./EVALUATION_FRAMEWORK.md).
 
+## Contact submissions
+
+The contact form posts to `/api/contacts`. In production, each submission is stored as a private JSON blob in the connected Vercel Blob store under `portfolio-contacts/<id>.json`. Local development without Blob credentials falls back to the gitignored `data/inbound-contacts.json`.
+
+Required Vercel environment variables:
+
+- `BLOB_STORE_ID` with the managed `VERCEL_OIDC_TOKEN`, or `BLOB_READ_WRITE_TOKEN`
+- `PORTFOLIO_CONTACTS_EXPORT_TOKEN` for authenticated `GET /api/contacts` exports via the `x-portfolio-export-token` header
+
+No contact submissions are committed to this repository.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

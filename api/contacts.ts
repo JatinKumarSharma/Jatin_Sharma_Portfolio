@@ -1,12 +1,8 @@
+import { get, list, put } from "@vercel/blob";
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { promises as fs } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import {
-  BlobPreconditionFailedError,
-  get as getBlob,
-  put as putBlob,
-} from "@vercel/blob";
 
 type RequestLike = IncomingMessage & { body?: unknown };
 type ResponseLike = ServerResponse;
@@ -27,31 +23,30 @@ type ContactStore = {
   records: ContactRecord[];
 };
 
+type BlobStream = NonNullable<Awaited<ReturnType<typeof get>>>["stream"];
+
 const MAX_BODY_BYTES = 16_000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 5;
+const CONTACT_BLOB_PREFIX = "portfolio-contacts";
 const requestWindows = new Map<string, number[]>();
 
-type ContactTarget =
-  | { kind: "file"; path: string }
-  | { kind: "blob"; pathname: string };
+function blobStoreEnabled(): boolean {
+  return Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN ||
+      (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN),
+  );
+}
 
-function contactsTarget(): ContactTarget {
+function blobPath(id: string): string {
+  return `${CONTACT_BLOB_PREFIX}/${id}.json`;
+}
+
+function contactsFilePath(): string {
   const configured = process.env.PORTFOLIO_CONTACTS_FILE;
-  if (configured?.startsWith("blob:")) {
-    return {
-      kind: "blob",
-      pathname: configured.slice("blob:".length).replace(/^\/+/, ""),
-    };
-  }
-  if (configured) return { kind: "file", path: resolve(configured) };
-  if (process.env.VERCEL) {
-    return { kind: "file", path: resolve("/tmp/inbound-contacts.json") };
-  }
-  return {
-    kind: "file",
-    path: resolve(process.cwd(), "data", "inbound-contacts.json"),
-  };
+  if (configured) return resolve(configured);
+  if (process.env.VERCEL) return resolve("/tmp/inbound-contacts.json");
+  return resolve(process.cwd(), "data", "inbound-contacts.json");
 }
 
 function send(res: ResponseLike, status: number, body: unknown): void {
@@ -101,59 +96,101 @@ async function readBody(req: RequestLike): Promise<unknown> {
   return raw ? JSON.parse(raw) : {};
 }
 
-function emptyStore(): ContactStore {
-  return { schema_version: 1, records: [] };
-}
+async function streamToString(stream: BlobStream): Promise<string> {
+  if (!stream) return "";
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let output = "";
 
-function normalizeStore(parsed: unknown): ContactStore {
-  if (
-    !parsed ||
-    typeof parsed !== "object" ||
-    !Array.isArray((parsed as ContactStore).records)
-  ) {
-    throw new Error("invalid contact store");
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) output += decoder.decode(value, { stream: true });
   }
-  return {
-    schema_version: 1,
-    records: (parsed as ContactStore).records,
-  };
+
+  return output + decoder.decode();
 }
 
-async function readFileStore(filePath: string): Promise<ContactStore> {
+function isContactRecord(value: unknown): value is ContactRecord {
+  if (!value || typeof value !== "object") return false;
+  const record = value as Partial<ContactRecord>;
+  return (
+    typeof record.id === "string" &&
+    typeof record.received_at === "string" &&
+    typeof record.message === "string" &&
+    !!record.contact &&
+    typeof record.contact.name === "string" &&
+    typeof record.contact.email === "string"
+  );
+}
+
+async function readLocalStore(filePath: string): Promise<ContactStore> {
   try {
-    return normalizeStore(JSON.parse(await fs.readFile(filePath, "utf8")));
+    const parsed: unknown = JSON.parse(await fs.readFile(filePath, "utf8"));
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      !Array.isArray((parsed as ContactStore).records)
+    ) {
+      throw new Error("invalid contact store");
+    }
+    return {
+      schema_version: 1,
+      records: (parsed as ContactStore).records,
+    };
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      return emptyStore();
+      return { schema_version: 1, records: [] };
     }
     throw error;
   }
 }
 
-type BlobStoreSnapshot = { store: ContactStore; etag?: string };
+async function readBlobStore(): Promise<ContactStore> {
+  const records: ContactRecord[] = [];
+  let cursor: string | undefined;
 
-async function readBlobStore(pathname: string): Promise<BlobStoreSnapshot> {
-  const result = await getBlob(pathname, { access: "private" });
-  if (!result || result.statusCode !== 200 || !result.stream) {
-    return { store: emptyStore() };
-  }
-  const raw = await new Response(result.stream).text();
-  return {
-    store: normalizeStore(JSON.parse(raw)),
-    etag: result.blob.etag,
-  };
+  do {
+    const page = await list({
+      prefix: `${CONTACT_BLOB_PREFIX}/`,
+      cursor,
+      limit: 1000,
+    });
+
+    for (const blob of page.blobs) {
+      if (!blob.pathname.endsWith(".json")) continue;
+
+      try {
+        const result = await get(blob.url, {
+          access: "private",
+          useCache: false,
+        });
+        if (!result || result.statusCode !== 200 || !result.stream) continue;
+
+        const parsed: unknown = JSON.parse(await streamToString(result.stream));
+        if (isContactRecord(parsed)) records.push(parsed);
+      } catch {
+        // Skip an unreadable or malformed blob rather than failing the export.
+      }
+    }
+
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+
+  records.sort((a, b) => a.received_at.localeCompare(b.received_at));
+  return { schema_version: 1, records };
 }
 
-async function readStore(target: ContactTarget): Promise<ContactStore> {
-  if (target.kind === "blob") return (await readBlobStore(target.pathname)).store;
-  return readFileStore(target.path);
+async function readStore(filePath: string): Promise<ContactStore> {
+  if (blobStoreEnabled()) return readBlobStore();
+  return readLocalStore(filePath);
 }
 
-async function appendFileRecord(
+async function appendLocalRecord(
   filePath: string,
   record: ContactRecord,
 ): Promise<void> {
-  const store = await readFileStore(filePath);
+  const store = await readLocalStore(filePath);
   store.records.push(record);
   await fs.mkdir(dirname(filePath), { recursive: true });
   const tempPath = `${filePath}.${randomUUID()}.tmp`;
@@ -169,39 +206,20 @@ async function appendFileRecord(
   }
 }
 
-async function appendBlobRecord(
-  pathname: string,
-  record: ContactRecord,
-): Promise<void> {
-  for (let attempt = 0; attempt < 5; attempt += 1) {
-    const snapshot = await readBlobStore(pathname);
-    const store = snapshot.store;
-    store.records.push(record);
-    try {
-      await putBlob(pathname, `${JSON.stringify(store, null, 2)}\n`, {
-        access: "private",
-        contentType: "application/json; charset=utf-8",
-        cacheControlMaxAge: 60,
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        ...(snapshot.etag ? { ifMatch: snapshot.etag } : {}),
-      });
-      return;
-    } catch (error) {
-      if (error instanceof BlobPreconditionFailedError && attempt < 4) {
-        continue;
-      }
-      throw error;
-    }
-  }
-}
-
 async function appendRecord(
-  target: ContactTarget,
+  filePath: string,
   record: ContactRecord,
 ): Promise<void> {
-  if (target.kind === "blob") return appendBlobRecord(target.pathname, record);
-  return appendFileRecord(target.path, record);
+  if (blobStoreEnabled()) {
+    await put(blobPath(record.id), JSON.stringify(record), {
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: false,
+    });
+    return;
+  }
+
+  await appendLocalRecord(filePath, record);
 }
 
 export default async function handler(req: RequestLike, res: ResponseLike) {
@@ -219,7 +237,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       return;
     }
     try {
-      send(res, 200, await readStore(contactsTarget()));
+      send(res, 200, await readStore(contactsFilePath()));
     } catch {
       send(res, 500, { error: "Structured export unavailable." });
     }
@@ -288,7 +306,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
   };
 
   try {
-    await appendRecord(contactsTarget(), record);
+    await appendRecord(contactsFilePath(), record);
   } catch {
     send(res, 500, { error: "Submission could not be recorded." });
     return;

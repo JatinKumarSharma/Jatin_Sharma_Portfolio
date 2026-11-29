@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:verify": "node scripts/seo-verify.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

@@ -28,7 +28,7 @@ const projects = [
 
     // Card opens case study; researcher dashboard demo link is on the case study page.
     link: CUSTOMER_VOICE_CASE_STUDY_URL,
-    status: "DEMO",
+    status: "LIVE DEMO",
 
     github: PROJECTS_REPO_URL,
 

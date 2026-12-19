@@ -10,6 +10,34 @@ const projects = [
   {
     id: "01",
 
+    type: "RESEARCH AGENT",
+
+    title: "Adaptive Customer Voice Interviewer",
+
+    description:
+      "An agentic interviewer that runs adaptive consumer research — generating each question from what it has already learned, instead of following a fixed questionnaire.",
+
+    stack: [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "Groq",
+      "FastAPI",
+      "Speech-to-Text · TTS",
+    ],
+
+    // Card opens case study; researcher dashboard demo link is on the case study page.
+    link: CUSTOMER_VOICE_CASE_STUDY_URL,
+    status: "DEMO",
+
+    github: PROJECTS_REPO_URL,
+
+    // Internal case study route
+    caseStudy: "/case-study/customer-voice-interviewer",
+  },
+  {
+    id: "02",
+
     type: "AI APPLICATION",
 
     title: "Financial Analyst Agent",
@@ -35,34 +63,6 @@ const projects = [
 
     // Internal case study route
     caseStudy: "/case-study/financial-analyst-agent",
-  },
-  {
-    id: "02",
-
-    type: "RESEARCH AGENT",
-
-    title: "Adaptive Customer Voice Interviewer",
-
-    description:
-      "An agentic interviewer that runs adaptive consumer research — generating each question from what it has already learned, instead of following a fixed questionnaire.",
-
-    stack: [
-      "Python",
-      "LangGraph",
-      "LangChain",
-      "Groq",
-      "FastAPI",
-      "Speech-to-Text · TTS",
-    ],
-
-    // Not publicly deployed — card click goes to the case study
-    link: CUSTOMER_VOICE_CASE_STUDY_URL,
-    status: "IN PROGRESS",
-
-    github: PROJECTS_REPO_URL,
-
-    // Internal case study route
-    caseStudy: "/case-study/customer-voice-interviewer",
   },
 ];
 

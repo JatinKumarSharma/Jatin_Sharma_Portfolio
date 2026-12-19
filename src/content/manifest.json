@@ -101,7 +101,7 @@
     {
       "path": "/case-study/customer-voice-interviewer",
       "title": "Adaptive Customer Voice Interviewer — Case Study | Jatin Sharma",
-      "description": "An evaluation-first design case study for an adaptive interview system. Private prototype; not publicly deployed.",
+      "description": "An evaluation-first case study for an adaptive interview system, with a researcher dashboard demo link.",
       "type": "Article"
     }
   ],
@@ -291,9 +291,9 @@
       "slug": "customer-voice-interviewer",
       "type": "project",
       "title": "Adaptive Customer Voice Interviewer — Evaluation-First Design",
-      "description": "An evaluation-first design case study for adaptive interviewing, kept as a private prototype and not publicly deployed.",
+      "description": "An evaluation-first case study for adaptive interviewing, with a researcher dashboard demo link and evidence-first design.",
       "publishedAt": "2026-11-26",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-19",
       "clusters": [
         "evaluation",
         "data-quality",
@@ -321,7 +321,7 @@
         },
         {
           "type": "callout",
-          "text": "Status: private prototype. It is not publicly deployed and no live-demo claim is made."
+          "text": "Status: implementation and offline verification complete (435 passed, 4 skipped). Researcher dashboard demo link available; access-controlled."
         },
         {
           "type": "paragraph",

@@ -2,6 +2,7 @@ import Container from "../ui/Container";
 import CaseStudyNavbar from "../layout/CaseStudyNavbar";
 import CviRubricChart from "../ui/CviRubricChart";
 import {
+  CUSTOMER_VOICE_PARTICIPANT_DEMO_URL,
   CUSTOMER_VOICE_RESEARCHER_URL,
   PROJECTS_REPO_URL,
 } from "../../data/projectLinks";
@@ -80,6 +81,25 @@ const activeConversationChain = [
     title: "Playback synchronization",
     trigger: "voice outbox + research status",
     text: "The UI reveals the next question only when research is complete, engagement jobs are finished and queued voice has played.",
+  },
+];
+
+const hardProblemsSolved = [
+  {
+    title: "Latency without losing quality",
+    text: "A large local reasoning model took ~6 minutes on CPU for the first question. Swapping only the model boundary (storage and speech stayed self-hosted) brought first-question time to ~4–6 seconds.",
+  },
+  {
+    title: "Natural timing, not a prompt tweak",
+    text: "The acknowledgement is model-free and emitted at vad.speech_end before transcript finalization. Reflection is generated after decomposition; playback is serialized while generation runs in parallel.",
+  },
+  {
+    title: "No silent gaps",
+    text: "The UI polls research status and the voice outbox together and reveals the next question only when research is complete, engagement jobs are finished, and queued voice has played.",
+  },
+  {
+    title: "Abuse paths designed down",
+    text: "Participant capability tokens, link expiry, one-way lifecycle guards, payload caps, rate limits, stream budgets, tenant stamping, and durable audit events close public-link abuse paths.",
   },
 ];
 
@@ -266,6 +286,9 @@ function CustomerVoiceCaseStudy() {
                   </a>
                   <a href="#evaluation" className="text-muted hover:text-accent">
                     Analysis &amp; Evaluation
+                  </a>
+                  <a href="#hard-problems" className="text-muted hover:text-accent">
+                    Hard Problems Solved
                   </a>
                   <a href="#status" className="text-muted hover:text-accent">
                     Status &amp; Architecture
@@ -652,13 +675,45 @@ function CustomerVoiceCaseStudy() {
                 </p>
               </section>
 
+              {/* Hard problems */}
+              <section
+                id="hard-problems"
+                className="mt-20 scroll-mt-28 border-t border-border/50 pt-16"
+              >
+                <span className="text-xs font-semibold tracking-[0.14em] text-accent">
+                  07 — HARD PROBLEMS SOLVED
+                </span>
+
+                <h2 className="mt-4 font-display text-3xl font-medium tracking-[-0.025em] text-foreground md:text-4xl">
+                  The hard part was not
+                  <br />
+                  the prompt.
+                </h2>
+
+                <div className="mt-10 grid gap-4 md:grid-cols-2">
+                  {hardProblemsSolved.map((item) => (
+                    <div
+                      key={item.title}
+                      className="border border-border/60 bg-surface p-6"
+                    >
+                      <h3 className="font-display text-base text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-[13px] leading-[1.75] text-muted">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
               {/* Status */}
               <section
                 id="status"
                 className="mt-20 scroll-mt-28 border-t border-border/50 pt-16"
               >
                 <span className="text-xs font-semibold tracking-[0.14em] text-accent">
-                  07 — STATUS &amp; ARCHITECTURE
+                  08 — STATUS &amp; ARCHITECTURE
                 </span>
 
                 <h2 className="mt-4 font-display text-3xl font-medium tracking-[-0.025em] text-foreground md:text-4xl">
@@ -673,8 +728,9 @@ function CustomerVoiceCaseStudy() {
                   drives the research loop; the API layer signs short-lived
                   participant capabilities and writes to a durable repository,
                   checkpointer, read model, voice outbox and audit log. A
-                  durable worker processes responses. Python, LangGraph,
-                  LangChain and Groq drive the model boundary.
+                  durable worker processes responses. Python, LangGraph, and
+                  LangChain drive the loop, with an Ollama/Groq adapter at the
+                  model boundary (the fast demo profile uses Groq).
                 </p>
 
                 <div className="mt-10 border border-accent/30 bg-accent/[0.03] p-7">
@@ -690,6 +746,19 @@ function CustomerVoiceCaseStudy() {
                     client data are stored in this portfolio.
                   </p>
                 </div>
+
+                <div className="mt-4 border border-border/60 bg-surface p-6">
+                  <span className="text-[10px] font-semibold tracking-[0.14em] text-accent">
+                    TRUST &amp; SAFETY
+                  </span>
+                  <p className="mt-3 text-[13px] leading-[1.8] text-muted">
+                    Participation is consent-gated before interview start. Demo
+                    invites use tokenless rotating slugs (raw capability tokens
+                    stay out of the URL). Sessions are one-way after completion,
+                    hosted auth fails closed, and voice events remain visible
+                    until explicitly acknowledged.
+                  </p>
+                </div>
               </section>
 
               {/* Future scope */}
@@ -698,7 +767,7 @@ function CustomerVoiceCaseStudy() {
                 className="mt-20 scroll-mt-28 border-t border-border/50 pt-16"
               >
                 <span className="text-xs font-semibold tracking-[0.14em] text-accent">
-                  08 — FUTURE SCOPE
+                  09 — FUTURE SCOPE
                 </span>
 
                 <h2 className="mt-4 font-display text-3xl font-medium tracking-[-0.025em] text-foreground md:text-4xl">
@@ -893,6 +962,16 @@ function CustomerVoiceCaseStudy() {
 
               {/* Links */}
               <div className="mt-24 flex flex-wrap gap-4 border-t border-border/50 pt-10">
+                <a
+                  href={CUSTOMER_VOICE_PARTICIPANT_DEMO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 border border-border px-5 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+                >
+                  Participant Demo (demo)
+                  <span>↗</span>
+                </a>
+
                 <a
                   href={CUSTOMER_VOICE_RESEARCHER_URL}
                   target="_blank"

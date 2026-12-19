@@ -759,6 +759,23 @@ function CustomerVoiceCaseStudy() {
                     until explicitly acknowledged.
                   </p>
                 </div>
+
+                <div className="mt-4 border border-border/60 bg-surface p-6">
+                  <span className="text-[10px] font-semibold tracking-[0.14em] text-accent">
+                    DEMO DEPLOYMENT PROFILE
+                  </span>
+                  <p className="mt-3 text-[13px] leading-[1.8] text-muted">
+                    Built as an enterprise-grade, evidence-first system (durable
+                    workflows, tenant/auth boundaries, migrations/backups, and
+                    replaceable provider boundaries). For a no-cost public demo,
+                    it runs on a constrained Render + Neon free profile with
+                    explicit tradeoffs: browser speech-to-text/text-to-speech for
+                    low-latency participant turns, typed/local fallback retained,
+                    PostgreSQL-backed durable state, and bounded tokens/retry
+                    handling for free-tier limits. The strict production target
+                    remains the VPS/custom-domain deployment.
+                  </p>
+                </div>
               </section>
 
               {/* Future scope */}

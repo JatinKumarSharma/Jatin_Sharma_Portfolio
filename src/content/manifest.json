@@ -103,6 +103,12 @@
       "title": "Adaptive Customer Voice Interviewer — Case Study | Jatin Sharma",
       "description": "An evaluation-first case study for an adaptive interview system, with a researcher dashboard demo link.",
       "type": "Article"
+    },
+    {
+      "path": "/case-study/sovereign-ai",
+      "title": "Sovereign AI — Case Study | Jatin Sharma",
+      "description": "A local-first LLM lifecycle case study: fine-tune Qwen3-0.6B on PubMedQA, quantize it, and serve it on loopback — with every metric committed as a reproducible report.",
+      "type": "Article"
     }
   ],
   "entries": [

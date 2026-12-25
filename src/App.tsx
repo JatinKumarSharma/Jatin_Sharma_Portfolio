@@ -13,6 +13,7 @@ import Contact from "./components/sections/Contact";
 
 import CaseStudy from "./components/sections/CaseStudy";
 import CustomerVoiceCaseStudy from "./components/sections/CustomerVoiceCaseStudy";
+import SovereignAiCaseStudy from "./components/sections/SovereignAiCaseStudy";
 import EvaluationFramework from "./components/sections/EvaluationFramework";
 import ContentPage from "./pages/ContentPage";
 import CollectionPage from "./pages/CollectionPage";
@@ -66,6 +67,10 @@ function App() {
         <Route
           path="/case-study/customer-voice-interviewer"
           element={<CustomerVoiceCaseStudy />}
+        />
+        <Route
+          path="/case-study/sovereign-ai"
+          element={<SovereignAiCaseStudy />}
         />
         <Route path="/evaluation-framework" element={<EvaluationFramework />} />
 

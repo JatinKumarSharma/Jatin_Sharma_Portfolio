@@ -4,6 +4,7 @@ import {
   CUSTOMER_VOICE_CASE_STUDY_URL,
   FINANCIAL_AGENT_LIVE_URL,
   PROJECTS_REPO_URL,
+  SOVEREIGN_AI_REPO_URL,
 } from "../../data/projectLinks";
 
 const projects = [
@@ -63,6 +64,35 @@ const projects = [
 
     // Internal case study route
     caseStudy: "/case-study/financial-analyst-agent",
+  },
+  {
+    id: "03",
+
+    type: "LOCAL-FIRST ML",
+
+    title: "Sovereign AI",
+
+    description:
+      "A local-first LLM lifecycle in one repository: fine-tune Qwen3-0.6B on PubMedQA, quantize it, serve it on loopback — with every metric committed as a reproducible report.",
+
+    stack: [
+      "Python",
+      "PyTorch",
+      "LoRA",
+      "int8 Quantization",
+      "Loopback HTTP",
+      "pytest",
+    ],
+
+    // No hosted demo: local-first project, card opens the internal case study.
+    link: "/case-study/sovereign-ai",
+    status: "LOCAL-FIRST",
+
+    // GitHub repository folder
+    github: SOVEREIGN_AI_REPO_URL,
+
+    // Internal case study route
+    caseStudy: "/case-study/sovereign-ai",
   },
 ];
 

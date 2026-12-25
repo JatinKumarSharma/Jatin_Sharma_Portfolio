@@ -14,3 +14,18 @@ export const CUSTOMER_VOICE_PARTICIPANT_DEMO_URL =
 // The project card still links to the internal case study, not to a live demo.
 export const CUSTOMER_VOICE_CASE_STUDY_URL =
   "/case-study/customer-voice-interviewer";
+
+export const SOVEREIGN_AI_CASE_STUDY_URL = "/case-study/sovereign-ai";
+
+export const SOVEREIGN_AI_REPO_URL =
+  "https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai";
+
+export const SOVEREIGN_AI_README_URL =
+  "https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/sovereign-ai/README.md";
+
+export const SOVEREIGN_AI_EVAL_RUNS_URL =
+  "https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai/eval-runs";
+
+export function sovereignAiEvalReportUrl(file: string) {
+  return `https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/sovereign-ai/eval-runs/${file}`;
+}

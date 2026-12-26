@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Container from "../ui/Container";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { Menu, X } from "lucide-react";
+import { PROJECTS_REPO_URL } from "../../data/projectLinks";
 
 type NavLink = { label: string; href?: string; to?: string };
 
@@ -60,7 +61,7 @@ function Navbar() {
           {/* Desktop Social + Contact */}
           <div className="hidden items-center gap-3 md:flex">
             <a
-              href="https://github.com/JatinKumarSharma"
+              href={PROJECTS_REPO_URL}
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -136,7 +137,7 @@ function Navbar() {
                 {/* Mobile Social Links */}
                 <div className="mt-5 flex items-center gap-3">
                   <a
-                    href="https://github.com/JatinKumarSharma"
+                    href={PROJECTS_REPO_URL}
                     target="_blank"
                     rel="noreferrer"
                     aria-label="GitHub"

@@ -71,6 +71,14 @@ Everything below is truthful given the work you described on 22 Nov 2026.
 - Voice interaction via speech-to-text and text-to-speech; FastAPI service with a hosted Researcher Dashboard demo link.
 - Tech: Python, LangGraph, LangChain, Groq, FastAPI, STT/TTS.
 
+**Sovereign AI — local-first, evals-first**
+[GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai)
+
+- Built a local-first LLM lifecycle in one repository: deterministic PubMedQA pipeline (50,000-example subset; frozen 1,000-example expert-labeled eval set with a fixed content digest), evaluation harnesses for HF, Ollama and offline dummy backends, LoRA training with checkpoint/resume, int8 dynamic quantization, and a loopback-only HTTP server that reuses the eval prompt template and answer parser.
+- Fine-tuned Qwen3-0.6B with LoRA (r=8, 2,000 training examples, 1,146,880 trainable parameters, CPU-only), raising accuracy from 0.155 to 0.655 and macro F1 from 0.1234 to 0.419 on the frozen eval set — above the always-yes majority baseline (0.552 / 0.237) — and benchmarked int8 dynamic quantization at 1.64x faster p95 latency with the state dict shrinking from 1.52 GB to 1.22 GB.
+- Committed every claim as a reproducible JSON report — config, git commit, dataset digest and all 1,000 per-item predictions — backed by 77 offline tests in CI, and documented limitations plainly: zero maybe-recall by construction (no maybe labels in training), format-recovery-dominated gains, and single-seed single-run latency variance.
+- Tech: Python, PyTorch, LoRA, int8 dynamic quantization, pytest.
+
 **Currently building:** Research Operating System (hybrid RAG + MCP). Write-up and demo in progress.
 
 **Important:** both links were smoke-checked on 27 Nov 2026. The exact reported market-cap pie question now returns in 1.88s with one sourced tool call. Do not give ResearchOS shipped-language bullets until a demo exists.
@@ -134,6 +142,6 @@ Do not invent any of these. The four numbers you already have (4/5, 4/5, 100, 90
 2. **100 / 90+ are internal and client QA scores out of 100** — labeled as such everywhere.
 3. **Content Writer role kept** on both resume and site, reframed as the origin of your documentation and rubric-writing skill.
 4. Innodata role ended **20 Nov 2026** — shown as June 2024 – November 2026.
-5. **DOCX updated:** `Jatin_Sharma_Resume.docx` in the repo root now carries the real project links and the verified financial-assistant wording. Open in Word, review, export to PDF.
+5. **DOCX updated:** `Jatin_Sharma_Resume.docx` in the repo root now carries the real project links and the verified financial-assistant wording. It also includes the third project block, Sovereign AI (added Dec 2026), and `Jatin_Sharma_Resume.pdf` is exported from the same DOCX.
 6. **LinkedIn kit aligned:** `LINKEDIN_PROFILE.md` uses the same identity and approved links.
 7. **Cover letter aligned:** `COVER_LETTER.md` uses the same positioning; replace only the company-specific paragraph and placeholders before sending.

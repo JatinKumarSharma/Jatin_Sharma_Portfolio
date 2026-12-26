@@ -7,22 +7,26 @@ LinkedIn is login-gated, so I can't edit the profile directly — paste these in
 
 ## 1. Headline (220 char limit)
 
-**Use this (primary):**
+**Use this (primary, 217/220 characters):**
 
 ```
-AI Engineer (Data & Evaluation) | Multimodal & LLM Quality | Agentic AI Systems | Meta multimodal programs | Open to applied AI roles
+AI Engineer (Data & Evaluation) | I don't trust an agent until I can measure it. Two years scoring how LLM responses fail for Meta's model programs — now building evaluation-first agents that reason, retrieve and act.
 ```
 
-**Alternative, more number-led:**
+**Why this replaces the old label list**
+
+- The first sentence is a stance, not a title: it tells a hiring manager you care about measurable reliability before shipping.
+- "Two years scoring how LLM responses fail for Meta's model programs" is the proof only you have — it earns the right to say "evaluation-first".
+- It ends with what you build now, so it reads as an engineer with a point of view instead of a candidate listing categories.
+- It keeps `AI Engineer (Data & Evaluation)` at the front for recruiter search, drops `Open to applied AI roles` from the headline (use LinkedIn's Open to Work settings for availability), and avoids four pipe-separated labels nobody remembers.
+
+**Shorter fallback (186 characters):**
 
 ```
-AI Engineer (Data & Evaluation) | 100/100 QA on LLM response scoring | Multimodal data for Meta | Building agentic systems that reason, retrieve & act
+AI Engineer (Data & Evaluation) | I don't trust an agent until I can measure it. Two years scoring how LLM responses fail for Meta's model programs. Now building evaluation-first agents.
 ```
 
-**Notes**
-- Keep the exact phrase "AI Engineer" for recruiter search.
-- "Data & Evaluation" is the honest differentiator — do not remove it.
-- "Open to applied AI roles" makes your availability searchable without turning on the green frame if you don't want to.
+**Do not add:** "passionate", "results-driven", "leveraging AI", "Open to opportunities", or a long tool list. Those are what everyone else writes.
 
 ---
 
@@ -162,8 +166,7 @@ If you're building an agent and can't tell whether it's working — I'd love to 
 These phrases must be identical everywhere — resume, site, LinkedIn:
 
 - `AI Engineer (Data & Evaluation)`
-- `Multimodal & LLM Quality`
-- `Agentic AI Systems`
+- `evaluation-first agents`
 - `100/100 internal and client QA`
 - `90+/100`
 - `4/5 in both precision and productivity`

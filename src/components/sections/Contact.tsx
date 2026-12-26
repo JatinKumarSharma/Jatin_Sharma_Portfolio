@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Container from "../ui/Container";
+import { PROJECTS_REPO_URL } from "../../data/projectLinks";
 import {
   FaGithub,
   FaLinkedin,
@@ -212,7 +213,7 @@ function Contact() {
 
           {/* GitHub */}
           <a
-            href="https://github.com/JatinKumarSharma"
+            href={PROJECTS_REPO_URL}
             target="_blank"
             rel="noreferrer"
             className="group flex items-center gap-3 text-[26px] font-semibold text-foreground/90 transition-all duration-300 hover:text-accent-light"

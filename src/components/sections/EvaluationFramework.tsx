@@ -1,6 +1,7 @@
 import Container from "../ui/Container";
 import CaseStudyNavbar from "../layout/CaseStudyNavbar";
 import EvalProgressChart from "../ui/EvalProgressChart";
+import { PROJECTS_REPO_URL } from "../../data/projectLinks";
 
 const dimensions = [
   {
@@ -138,7 +139,7 @@ function EvaluationFramework() {
     <>
       <CaseStudyNavbar
         projectName="THE 5-D EVALUATION FRAMEWORK"
-        githubUrl="https://github.com/JatinKumarSharma"
+        githubUrl={PROJECTS_REPO_URL}
       />
 
       <section

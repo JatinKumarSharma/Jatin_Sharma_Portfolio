@@ -113,6 +113,74 @@
   ],
   "entries": [
     {
+      "path": "/projects/sovereign-ai",
+      "slug": "sovereign-ai",
+      "type": "project",
+      "title": "Sovereign AI — Local-First, Evals-First LLM Lifecycle",
+      "description": "A CPU-only LLM lifecycle in one repository — PubMedQA pipeline, Qwen3-0.6B LoRA fine-tune, int8 quantization benchmark and loopback serving — with every metric committed as a reproducible report.",
+      "publishedAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "clusters": [
+        "evaluation",
+        "data-quality",
+        "cost-and-latency"
+      ],
+      "related": [],
+      "evidence": [
+        {
+          "label": "Case study",
+          "href": "/case-study/sovereign-ai"
+        },
+        {
+          "label": "Evaluation log",
+          "href": "https://github.com/JatinKumarSharma/Jatin_Sharma_Portfolio/blob/main/eval-runs/SOVEREIGN_AI_EVAL_LOG.md"
+        },
+        {
+          "label": "Raw eval reports",
+          "href": "https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai/eval-runs"
+        },
+        {
+          "label": "GitHub repository",
+          "href": "https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai"
+        },
+        {
+          "label": "Demo video",
+          "href": "https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-demo.mp4"
+        }
+      ],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "A local-first, evals-first portfolio project: fine-tune a small open-weight model on biomedical QA (PubMedQA), quantize it, and serve it locally — with every claim backed by a reproducible metrics report committed under eval-runs/."
+        },
+        {
+          "type": "paragraph",
+          "text": "The lifecycle runs end to end in one repository: a deterministic PubMedQA subset (50,000 examples for train/val; a frozen 1,000-example expert-labeled eval set with digest cf1baeb44f3774af), evaluation harnesses for HF, Ollama and an offline dummy backend, LoRA training with checkpoint/resume, int8 dynamic quantization, and a loopback-only HTTP server that reuses the eval prompt template and answer parser."
+        },
+        {
+          "type": "callout",
+          "text": "Same frozen 1,000-example eval set: Qwen3-0.6B base accuracy 0.155 (macro F1 0.1234) → LoRA r=8 on 2,000 examples accuracy 0.655 (macro F1 0.419), above the always-\"yes\" majority baseline (0.552 / 0.237). int8 dynamic quantization on the base model: 1.64× faster at p95 (1,736 → 1,057 ms) and state dict 0.80× the size (1.52 GB → 1.22 GB)."
+        },
+        {
+          "type": "heading",
+          "text": "What the evaluation does not claim"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The accuracy gain is mostly format recovery: the base model predicted \"maybe\" on 930 of 1,000 eval examples. The training split has 41,731 yes and 3,269 no labels and zero \"maybe\" labels, so maybe recall is zero by construction and macro F1 is capped at 0.667.",
+            "LoRA still trails llama3.2:3b zero-shot on the same eval set (accuracy 0.722, macro F1 0.5013).",
+            "int8 accuracy rose 0.155 → 0.425 with 207 unknown answers — an output-distribution shift, not a capability gain. Quantized + adapter is rejected by the backend by design. The measurable int8 result is speed and size: throughput 5.83 → 9.83 tok/s and p99 2,043 → 1,183 ms.",
+            "Single seed (42), single run, one CPU-only machine. The standalone base run measured p95 1,905 ms while the int8 benchmark's fp32 leg measured 1,736 ms, so latency deltas are run-specific and no confidence intervals are claimed."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Every run is committed as a JSON report with config, git commit, dataset digest and all 1,000 per-item predictions, and 77 offline tests run in CI. The full narrative is in the case study; the evidence list links the evaluation log, raw reports, repository and demo video."
+        }
+      ]
+    },
+    {
       "path": "/notes/minimum-sufficient-tool-selection",
       "slug": "minimum-sufficient-tool-selection",
       "type": "note",

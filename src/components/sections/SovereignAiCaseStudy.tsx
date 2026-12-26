@@ -217,7 +217,7 @@ function SovereignAiCaseStudy() {
             <span className="h-px w-8 bg-accent" />
 
             <span className="text-xs font-semibold tracking-[0.16em] text-accent">
-              CASE STUDY · 03
+              CASE STUDY · 01
             </span>
           </div>
 

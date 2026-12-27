@@ -587,17 +587,20 @@ function CustomerVoiceCaseStudy() {
                   CVI is scored on its execution contracts: can it ground a
                   claim, choose a useful next question, preserve conversational
                   timing, protect a participant link and recover from failure?
-                  A fresh offline run was mapped to a five-dimension system
-                  rubric. It is kept separate from the Financial Research
-                  Assistant's model-response scores.
+                  A fresh offline run on 2026-11-27 was mapped to a
+                  five-dimension system rubric. The offline suite was re-run on
+                  2026-12-26 after test repairs (439 passed, 4 skipped), while
+                  the rubric scores remain the recorded 2026-11-27 baseline. It
+                  is kept separate from the Financial Research Assistant's
+                  model-response scores.
                 </p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {[
                     {
-                      value: "435",
+                      value: "439",
                       label: "PASSED",
-                      note: "4 opt-in live probes skipped",
+                      note: "4 opt-in live probes skipped · 2026-12-26 re-run",
                     },
                     {
                       value: "39–94",
@@ -642,8 +645,9 @@ function CustomerVoiceCaseStudy() {
                       REPO-BACKED EVIDENCE
                     </span>
                     <p className="mt-3 text-[13px] leading-[1.8] text-muted">
-                      Full suite: <span className="text-foreground">435 passed, 4 skipped</span>. Evidence-contract
-                      tests require every claim to resolve to a same-session
+                      Full suite: <span className="text-foreground">439 passed, 4 skipped</span> on
+                      the 2026-12-26 re-run (435 before test repairs).
+                      Evidence-contract tests require every claim to resolve to a same-session
                       response and a verbatim source quote. Evaluator
                       calibration, semantic-redundancy and knowledge-quality
                       probes cover adaptive choice without claiming live model
@@ -671,7 +675,16 @@ function CustomerVoiceCaseStudy() {
                   The rubric measures deterministic execution contracts, not
                   human-rated question quality, participant satisfaction or
                   production traffic capacity. Full method and raw scores are
-                  in the repository evaluation log.
+                  in the{" "}
+                  <a
+                    href="https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/adaptive-customer-voice-interviewer/eval-runs/EVAL_LOG.md"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-accent-light"
+                  >
+                    repository evaluation log
+                  </a>
+                  .
                 </p>
               </section>
 

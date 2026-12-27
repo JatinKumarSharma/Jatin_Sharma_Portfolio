@@ -1,10 +1,12 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Container from "../ui/Container";
 import { PROJECTS_REPO_URL } from "../../data/projectLinks";
+import { RESUME_PDF_FILENAME, RESUME_PDF_URL } from "../../data/resume";
 import {
+  FaEnvelope,
+  FaFilePdf,
   FaGithub,
   FaLinkedin,
-  FaEnvelope,
 } from "react-icons/fa";
 
 type ContactForm = {
@@ -221,6 +223,18 @@ function Contact() {
           >
             <FaGithub className="text-[28px] transition-transform duration-300 group-hover:scale-110" />
             <span>GitHub</span>
+          </a>
+
+          {/* Resume */}
+          <a
+            href={RESUME_PDF_URL}
+            download={RESUME_PDF_FILENAME}
+            type="application/pdf"
+            className="group flex items-center gap-3 text-[26px] font-semibold text-foreground/90 transition-all duration-300 hover:text-accent-light"
+            aria-label="Download Jatin Sharma's resume (PDF)"
+          >
+            <FaFilePdf className="text-[27px] transition-transform duration-300 group-hover:scale-110" />
+            <span>Resume</span>
           </a>
 
         </div>

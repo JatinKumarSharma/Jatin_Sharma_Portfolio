@@ -102,7 +102,8 @@
       "path": "/case-study/customer-voice-interviewer",
       "title": "Adaptive Customer Voice Interviewer — Case Study | Jatin Sharma",
       "description": "An evaluation-first case study for an adaptive interview system, with a researcher dashboard demo link.",
-      "type": "Article"
+      "type": "Article",
+      "image": "/customer-voice-og.png"
     },
     {
       "path": "/case-study/sovereign-ai",
@@ -370,6 +371,7 @@
       "description": "An evaluation-first case study for adaptive interviewing, with a researcher dashboard demo link and evidence-first design.",
       "publishedAt": "2026-11-26",
       "updatedAt": "2026-12-27",
+      "image": "/customer-voice-og.png",
       "clusters": [
         "evaluation",
         "data-quality",

@@ -2,8 +2,9 @@
  * CVI system rubric, v1.
  *
  * Source: eval-runs/CVI_EVAL_LOG.md and eval-runs/cvi_rubric_v1.json.
- * Fresh offline run on 2026-11-27. Scores are independent execution-contract
- * scores, not model-response quality scores, and are not aggregated.
+ * Rubric scores are from the fresh offline run on 2026-11-27.
+ * The offline suite was re-run on 2026-12-26 (439 passed, 4 skipped)
+ * after test repairs; the rubric scores were not re-scored.
  */
 const dimensions = [
   {
@@ -80,7 +81,9 @@ function CviRubricChart() {
       </div>
 
       <p className="mt-7 border-t border-border/60 pt-4 text-[11px] leading-[1.7] text-subtle">
-        Scores map fresh targeted pytest groups to a 1–5 rubric. They measure
+        Scores map fresh targeted pytest groups from 2026-11-27 to a 1–5
+        rubric. The full offline suite was re-run on 2026-12-26 (439 passed,
+        4 skipped); these rubric scores were not re-scored. They measure
         execution contracts, not human-rated question quality or production
         latency.
       </p>

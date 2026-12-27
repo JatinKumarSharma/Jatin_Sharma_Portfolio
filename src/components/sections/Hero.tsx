@@ -1,6 +1,8 @@
 import ArchitectureDiagram from "./ArchitectureDiagram";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import { Download } from "lucide-react";
+import { RESUME_PDF_FILENAME, RESUME_PDF_URL } from "../../data/resume";
 
 function Hero() {
   return (
@@ -63,6 +65,16 @@ function Hero() {
               >
                 <span className="text-accent">✉</span>
                 Get in Touch
+              </a>
+              <a
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                type="application/pdf"
+                className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-all hover:border-accent hover:text-accent"
+                aria-label="Download Jatin Sharma's resume (PDF)"
+              >
+                <Download size={16} className="text-accent" aria-hidden="true" />
+                Download Resume
               </a>
             </div>
           </div>

@@ -367,7 +367,7 @@
       "title": "Adaptive Customer Voice Interviewer — Evaluation-First Design",
       "description": "An evaluation-first case study for adaptive interviewing, with a researcher dashboard demo link and evidence-first design.",
       "publishedAt": "2026-11-26",
-      "updatedAt": "2026-12-19",
+      "updatedAt": "2026-12-27",
       "clusters": [
         "evaluation",
         "data-quality",
@@ -385,7 +385,7 @@
         },
         {
           "label": "Evaluation log",
-          "href": "https://github.com/JatinKumarSharma/Jatin_Sharma_Portfolio/blob/main/eval-runs/EVAL_LOG.md"
+          "href": "https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/adaptive-customer-voice-interviewer/eval-runs/EVAL_LOG.md"
         }
       ],
       "body": [
@@ -395,7 +395,7 @@
         },
         {
           "type": "callout",
-          "text": "Status: implementation and offline verification complete (435 passed, 4 skipped). Researcher dashboard demo link available; access-controlled."
+          "text": "Status: implementation and offline verification complete (439 passed, 4 skipped on the 2026-12-26 re-run; 435 before test repairs). Researcher dashboard demo link available; access-controlled."
         },
         {
           "type": "paragraph",

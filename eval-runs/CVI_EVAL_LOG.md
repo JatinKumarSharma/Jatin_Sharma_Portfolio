@@ -1,33 +1,49 @@
-# Adaptive Customer Voice Interviewer — fresh evaluation log
+# Adaptive Customer Voice Interviewer — evaluation log
 
-Run date: **2026-11-27**
+Recorded: **2026-11-27** (full offline suite and system rubric) and
+**2026-12-26** (offline suite re-run after repairing stale test expectations).
 
-This log records a fresh, offline-first evaluation of the Customer Voice
-Interviewer (CVI) repository. It is intentionally separate from the Financial
-Research Assistant's model-response 5-D scores: CVI is scored as an agent
-system, not as a free-form answer generator.
+This log is intentionally separate from the Financial Research Assistant's
+model-response 5-D scores: CVI is scored as an agent system, not as a free-form
+answer generator. The two rubrics answer different questions and are not
+comparable.
 
 ## Scope
 
-- Source: `adaptive-customer-voice-interviewer` from
-  `JatinKumarSharma/Agentic_AI_Projects` at commit prefix `c3aea90`.
-- Environment: local Python 3.14, repository requirements installed, provider
-  boundary set to the offline-safe Ollama profile. No live model key was used
-  for the scored run, and no network, GPU or microphone access was required.
-- Full command shape: `PYTHONPATH=. python -m pytest -q`.
-- Hosted smoke: public demo pool only; short-lived participant capability was
-  held in process memory and discarded. No token, transcript export or personal
-  data was written to the portfolio repository.
+- Source: `adaptive-customer-voice-interviewer/` in
+  `JatinKumarSharma/Agentic_AI_Projects`.
+- Recorded rubric run (2026-11-27): commit prefix `c3aea90`, Python 3.14,
+  repository requirements installed, provider boundary set to the offline-safe
+  Ollama profile. No live model key was used for the scored run, and no
+  network, GPU or microphone access was required.
+- Full command shape: `CVI_LLM_PROVIDER=ollama PYTHONPATH=. python -m pytest -q`.
+- Hosted smoke: public demo pool only; the short-lived participant capability
+  was held in process memory and discarded. No token, transcript export or
+  personal data is stored here.
 
-## Full suite
+## Offline suite
+
+Recorded run (2026-11-27, `c3aea90`):
 
 ```text
 435 passed, 4 skipped, 13 warnings in 12.78s
 ```
 
 The four skipped tests are opt-in live-LLM integration probes. They are not
-counted in the scored baseline because no live model credential was used in
-this run.
+counted in the scored baseline because no live model credential was used.
+
+Re-run (2026-12-26, current tree, Python 3.14 on Windows):
+
+```text
+439 passed, 4 skipped, 49 warnings in 22.56s
+```
+
+The re-run followed six test repairs after later code changes: provider-aware
+structured-output stubs, the engagement call's `max_tokens=24` bound, the
+`008_demo_researcher_accounts` migration in expected version lists, one new
+test for the Groq `json_schema` fallback, and a guarded `resource` import so
+the speech module can load on Windows. The rubric scores below remain the
+recorded 2026-11-27 scores; they were not re-scored.
 
 ## CVI system rubric (v1)
 
@@ -50,7 +66,7 @@ to a fresh targeted test group run against the same checkout:
 | Security & tenancy | 94/94 | **5.00** | Abuse limits, participant capabilities, link expiry, account access, tenant audit, researcher access, and PostgreSQL roles |
 | Resilience & provider boundaries | 39/39 | **5.00** | Durable checkpointer/worker/queue, shared session state, concurrency, provider config, render profile, and observability |
 
-Raw machine-readable scores: `eval-runs/cvi_rubric_v1.json`.
+Raw machine-readable scores: [`cvi_rubric_v1.json`](cvi_rubric_v1.json).
 
 These scores are not comparable to the Financial Research Assistant's v5 model
 scores. They answer a different question: can the CVI system keep its evidence,
@@ -58,11 +74,11 @@ decision, voice, safety and recovery contracts under deterministic execution?
 
 ## Repository-backed measurements
 
-From `PORTFOLIO.md` in the source repository:
+From [`PORTFOLIO.md`](https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/adaptive-customer-voice-interviewer/PORTFOLIO.md):
 
 | Check | Result |
 |---|---:|
-| Offline test suite | 435 passed, 4 skipped |
+| Offline test suite | **439 passed, 4 skipped** (2026-12-26 re-run) |
 | First question, fast provider profile | ~4–6 seconds |
 | Response processing in successful smoke | ~4 seconds |
 | Contextual engagement queued | ~2.7 seconds |
@@ -90,3 +106,10 @@ offline contracts. It does not claim human-rated question quality, participant
 satisfaction, production traffic capacity or model-training work. Future work
 should add a consented, question-level quality set and live timing dashboards
 before making performance claims from public traffic.
+
+## Links
+
+- Project README: [`README.md`](https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/adaptive-customer-voice-interviewer/README.md)
+- Source portfolio summary: [`PORTFOLIO.md`](https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/adaptive-customer-voice-interviewer/PORTFOLIO.md)
+- Case-study narrative: https://jatin-sharma-portfolio-ten.vercel.app/case-study/customer-voice-interviewer
+- Researcher Dashboard (demo): https://cvi-portfolio.onrender.com/researcher

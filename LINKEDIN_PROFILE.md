@@ -48,8 +48,9 @@ That work taught me what most agent builders skip: a system is only as good as t
 
 So I build agents with that discipline.
 
-• Agentic Financial Research Assistant — a complete AI model with compatibility with other popular LLM models (Groq, Gemini, Ollama), with minimum-sufficient tool selection and grounded answers.
+• Agentic Financial Research Assistant — a deployed tool-calling research agent with multi-provider LLM support (Groq, Gemini, Ollama), minimum-sufficient tool selection and grounded answers.
 • Adaptive Customer Voice Interviewer — a LangGraph interviewer that generates the next question from what it has already learned, instead of following a fixed questionnaire, with structured evidence tracking, adaptive termination and a hosted demo link.
+• Sovereign AI — a local-first LLM lifecycle (PubMedQA data pipeline, evaluation harnesses, LoRA fine-tuning, int8 dynamic quantization, loopback-only HTTP server), with every claim backed by committed JSON reports and 77 offline tests in CI.
 
 I'm looking for applied AI, agent-evaluation and data/evaluation engineering roles — and I'm open to collaborations where model quality and agent reliability matter.
 
@@ -91,7 +92,7 @@ Created structured educational content and research material — the documentati
 
 ### Agentic Financial Research Assistant
 ```
-A complete AI model with compatibility with other popular LLM models (Groq, Gemini and local Ollama). It selects only the data tools needed for each question, grounds multi-step answers in retrieved data, and renders source-backed charts deterministically. Built with Python, FastAPI, LangChain and OpenBB; designed explicit rules to prefer retrieved data, disclose provider limits, and never fabricate values.
+A tool-calling research agent with multi-provider LLM support (Groq, Gemini and local Ollama). It selects only the data tools needed for each question, grounds multi-step answers in retrieved data, and renders source-backed charts deterministically. Built with Python, FastAPI, LangChain and OpenBB; designed explicit rules to prefer retrieved data, disclose provider limits, and never fabricate values.
 LinkedIn URL/skills: LangChain · FastAPI · Tool Calling · OpenAI · REST APIs
 ```
 Links: [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/financial-research-assistant) · [Web app](https://financial-research-assistant-web.vercel.app) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/financial-analyst-agent)
@@ -102,6 +103,13 @@ A LangGraph interviewer for autonomous consumer research. It maintains a knowled
 Skills: LangGraph · LangChain · Groq · FastAPI · Speech-to-Text
 ```
 Links: [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/adaptive-customer-voice-interviewer) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/customer-voice-interviewer) · [Demo link](https://cvi-portfolio.onrender.com/researcher)
+
+### Sovereign AI — local-first, evals-first
+```
+A local-first LLM lifecycle in one repository: deterministic PubMedQA pipeline, evaluation harnesses for HF/Ollama/offline backends, LoRA training with checkpoint/resume, int8 dynamic quantization and a loopback-only HTTP server. Every claim is backed by a committed JSON report (config, git commit, dataset digest, all 1,000 predictions) and 77 offline tests in CI.
+Skills: Python · PyTorch · LoRA · Quantization · Evaluation
+```
+Links: [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai)
 
 ---
 
@@ -122,8 +130,9 @@ Then add, in this order: `Prompt Engineering · LangChain · LangGraph · Retrie
 1. **Portfolio** — `https://jatin-sharma-portfolio-ten.vercel.app/`
 2. **Case study: Adaptive Customer Voice Interviewer** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/customer-voice-interviewer`
 3. **Case study: Financial Analyst Agent** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/financial-analyst-agent`
-4. **Financial research assistant web app** — `https://financial-research-assistant-web.vercel.app`
-5. **Resume** — PDF link once hosted (e.g. your site's `/resume.pdf` or a Drive link)
+4. **Case study: Sovereign AI** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai`
+5. **Financial research assistant web app** — `https://financial-research-assistant-web.vercel.app`
+6. **Resume** — `https://github.com/JatinKumarSharma/Jatin_Sharma_Portfolio/raw/main/Jatin_Sharma_Resume.pdf`
 
 ---
 
@@ -147,8 +156,9 @@ Here's what that work taught me: most agent demos fail not because the model is 
 
 So I build agents the same way I evaluated models — with evidence, guardrails and an eval mindset:
 
-1. Agentic Financial Research Assistant: a complete AI model with multi-provider compatibility, grounded answers and deterministic source-backed charts.
+1. Agentic Financial Research Assistant: a tool-calling research agent with multi-provider LLM support, grounded answers and deterministic source-backed charts.
 2. Adaptive Customer Voice Interviewer: a LangGraph interviewer that generates the next question from what it learned, with structured evidence tracking and a hosted demo link.
+3. Sovereign AI: a local-first LLM lifecycle with a deterministic PubMedQA pipeline, evaluation harnesses, LoRA fine-tuning and int8 quantization — every claim backed by committed JSON reports and 77 offline tests in CI.
 
 I'm now open to applied AI, agent-evaluation and data/evaluation engineering roles, and to collaborations where reliability matters.
 

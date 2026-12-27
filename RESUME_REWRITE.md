@@ -10,14 +10,14 @@ Everything below is truthful given the work you described on 22 Nov 2026.
 **Use this:**
 
 > **JATIN SHARMA**
-> **AI Engineer (Data & Evaluation) | Multimodal & LLM Quality | Agentic AI Systems**
+> **AI Engineer (Data & Evaluation) | I don't trust an agent until I can measure it.**
 > New Delhi, India · 9773540197 · jatin9427@gmail.com
 > [LinkedIn](https://www.linkedin.com/in/jatin-sharma-ai-engineer) · [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects) · [Portfolio](https://jatin-sharma-portfolio-ten.vercel.app/)
 
-**Why this headline:** it keeps the exact phrase "AI Engineer" for ATS, adds the honest qualifier that makes you credible, and signals the direction you're moving.
+**Why this headline:** the exact phrase "AI Engineer (Data & Evaluation)" stays at the front for ATS and recruiter search, while the second half states the operating principle in one plain sentence — the same stance as the LinkedIn headline. The proof (two years scoring how LLM responses fail for Meta's model programs) is already in the summary and projects, so the header doesn't need a label list.
 
-**Alternative if you want a stronger brand statement and less ATS emphasis:**
-> AI Data & Evaluation Engineer → Agentic AI Systems
+**Full LinkedIn version (217/220 characters, too long for this resume header):**
+> AI Engineer (Data & Evaluation) | I don't trust an agent until I can measure it. Two years scoring how LLM responses fail for Meta's model programs — now building evaluation-first agents that reason, retrieve and act.
 
 **Do not use:** "AI-LLM Engineer | GenAI & Agentic AI Engineer" or "2+ years of LLM training" — both claim more ownership than you have and collapse under the first technical question.
 
@@ -57,7 +57,7 @@ Everything below is truthful given the work you described on 22 Nov 2026.
 [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/financial-research-assistant) · [Web app](https://financial-research-assistant-web.vercel.app)
 
 - Built a tool-calling research agent that performs multi-step financial research, selects only the data tools needed for each question, and grounds answers in retrieved information.
-- Complete AI model with compatibility with other popular LLM models (Groq, Gemini and local Ollama) through environment-based provider configuration, with provider-aware error handling.
+- Multi-provider LLM support (Groq, Gemini and local Ollama) via environment-based configuration, with provider-aware error handling.
 - Designed explicit grounding rules: prefer retrieved tool data over model knowledge, disclose provider limitations, and never fabricate values.
 - Added a key-free market-cap snapshot and deterministic pie-chart rendering for share-of-total questions; FastAPI interface and web UI available for live use.
 
@@ -142,6 +142,6 @@ Do not invent any of these. The four numbers you already have (4/5, 4/5, 100, 90
 2. **100 / 90+ are internal and client QA scores out of 100** — labeled as such everywhere.
 3. **Content Writer role kept** on both resume and site, reframed as the origin of your documentation and rubric-writing skill.
 4. Innodata role ended **20 Nov 2026** — shown as June 2024 – November 2026.
-5. **DOCX updated:** `Jatin_Sharma_Resume.docx` in the repo root now carries the real project links and the verified financial-assistant wording. It also includes the third project block, Sovereign AI (added Dec 2026), and `Jatin_Sharma_Resume.pdf` is exported from the same DOCX.
+5. **DOCX + PDF updated:** `Jatin_Sharma_Resume.docx` in the repo root carries the real project links, the verified financial-assistant wording, the Sovereign AI block, the one-line stance headline and the spacing fixes. `Jatin_Sharma_Resume.pdf` is exported from that same DOCX.
 6. **LinkedIn kit aligned:** `LINKEDIN_PROFILE.md` uses the same identity and approved links.
 7. **Cover letter aligned:** `COVER_LETTER.md` uses the same positioning; replace only the company-specific paragraph and placeholders before sending.

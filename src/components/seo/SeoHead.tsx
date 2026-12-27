@@ -66,7 +66,7 @@ export default function SeoHead({ path }: { path: string }) {
   useEffect(() => {
     const meta = getRouteMeta(path);
     const url = `${site.url}${meta.path}`;
-    const image = `${site.url}${site.image}`;
+    const image = `${site.url}${meta.image ?? site.image}`;
     const isArticle = meta.schemaType === "Article";
 
     document.title = meta.title;

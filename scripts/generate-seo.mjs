@@ -52,6 +52,7 @@ function metaFor(path) {
           : "CreativeWork",
       updatedAt: entry.updatedAt,
       entry,
+      image: entry.image,
     };
   }
 
@@ -85,6 +86,7 @@ function metaFor(path) {
       description: extraRoute.description,
       schemaType: extraRoute.type || "WebPage",
       updatedAt: today,
+      image: extraRoute.image,
     };
   }
 
@@ -171,11 +173,11 @@ export function writeRouteHtml(distDir = join(root, "dist")) {
 
   const templatePath = join(distDir, "index.html");
   const template = readFileSync(templatePath, "utf8");
-  const imageUrl = `${siteUrl}${manifest.site.image}`;
 
   for (const path of routes()) {
     const meta = metaFor(path);
     const canonical = `${siteUrl}${path}`;
+    const imageUrl = `${siteUrl}${meta.image ?? manifest.site.image}`;
     const jsonLd = JSON.stringify(jsonLdFor(path)).replace(/</g, "\\u003c");
 
     let html = template

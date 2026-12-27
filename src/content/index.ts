@@ -22,6 +22,7 @@ export interface Entry {
   description: string;
   publishedAt: string;
   updatedAt: string;
+  image?: string;
   clusters: string[];
   related: string[];
   evidence: EvidenceItem[];
@@ -40,6 +41,7 @@ interface ExtraRoute {
   title: string;
   description: string;
   type: string;
+  image?: string;
 }
 
 export const site = rawManifest.site;
@@ -75,6 +77,7 @@ export interface RouteMeta {
   description: string;
   path: string;
   schemaType: string;
+  image?: string;
 }
 
 export function getRouteMeta(path: string): RouteMeta {
@@ -88,6 +91,7 @@ export function getRouteMeta(path: string): RouteMeta {
         entry.type === "note" || entry.type === "project"
           ? "Article"
           : "CreativeWork",
+      image: entry.image,
     };
   }
 
@@ -121,6 +125,7 @@ export function getRouteMeta(path: string): RouteMeta {
       description: extraRoute.description,
       path: extraRoute.path,
       schemaType: extraRoute.type || "WebPage",
+      image: extraRoute.image,
     };
   }
 

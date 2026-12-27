@@ -103,6 +103,7 @@ A LangGraph interviewer for autonomous consumer research. It maintains a knowled
 Skills: LangGraph · LangChain · Groq · FastAPI · Speech-to-Text
 ```
 Links: [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/adaptive-customer-voice-interviewer) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/customer-voice-interviewer) · [Demo link](https://cvi-portfolio.onrender.com/researcher)
+Image: [customer-voice-og.png](https://jatin-sharma-portfolio-ten.vercel.app/customer-voice-og.png) (1200×630)
 
 ### Sovereign AI — local-first, evals-first
 ```
@@ -135,7 +136,11 @@ Then add, in this order: `Prompt Engineering · LangChain · LangGraph · Retrie
 5. **Financial research assistant web app** — `https://financial-research-assistant-web.vercel.app`
 6. **Resume** — `https://github.com/JatinKumarSharma/Jatin_Sharma_Portfolio/raw/main/Jatin_Sharma_Resume.pdf`
 
-**Image for the Sovereign AI Featured link:** `https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-og.png` (1200×630). The case-study page now publishes this as its Open Graph image, so adding the Sovereign AI case study to Featured should populate the right preview automatically. If LinkedIn asks you to upload an image directly, upload the same file from `public/sovereign-ai-og.png`. Use it for the Projects section too wherever LinkedIn exposes an image field; the case study URL is the project link.
+**Images for Featured links:**
+- **Adaptive Customer Voice Interviewer:** `https://jatin-sharma-portfolio-ten.vercel.app/customer-voice-og.png` (1200×630) · local file `public/customer-voice-og.png`
+- **Sovereign AI:** `https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-og.png` (1200×630) · local file `public/sovereign-ai-og.png`
+
+Both case-study pages publish these as their Open Graph images, so adding the case-study URLs to Featured should populate the right previews automatically. If LinkedIn asks you to upload an image directly, upload the matching local file. Use the same images in Projects wherever LinkedIn exposes a media/image field; the case-study URL is the project link.
 
 ---
 

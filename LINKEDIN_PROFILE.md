@@ -110,6 +110,7 @@ A local-first LLM lifecycle in one repository: deterministic PubMedQA pipeline, 
 Skills: Python · PyTorch · LoRA · Quantization · Evaluation
 ```
 Links: [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai)
+Image: [sovereign-ai-og.png](https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-og.png) (1200×630)
 
 ---
 
@@ -133,6 +134,8 @@ Then add, in this order: `Prompt Engineering · LangChain · LangGraph · Retrie
 4. **Case study: Sovereign AI** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai`
 5. **Financial research assistant web app** — `https://financial-research-assistant-web.vercel.app`
 6. **Resume** — `https://github.com/JatinKumarSharma/Jatin_Sharma_Portfolio/raw/main/Jatin_Sharma_Resume.pdf`
+
+**Image for the Sovereign AI Featured link:** `https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-og.png` (1200×630). The case-study page now publishes this as its Open Graph image, so adding the Sovereign AI case study to Featured should populate the right preview automatically. If LinkedIn asks you to upload an image directly, upload the same file from `public/sovereign-ai-og.png`. Use it for the Projects section too wherever LinkedIn exposes an image field; the case study URL is the project link.
 
 ---
 

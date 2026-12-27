@@ -108,7 +108,8 @@
       "path": "/case-study/sovereign-ai",
       "title": "Sovereign AI — Case Study | Jatin Sharma",
       "description": "A local-first LLM lifecycle case study: fine-tune Qwen3-0.6B on PubMedQA, quantize it, and serve it on loopback — with every metric committed as a reproducible report.",
-      "type": "Article"
+      "type": "Article",
+      "image": "/sovereign-ai-og.png"
     }
   ],
   "entries": [
@@ -120,6 +121,7 @@
       "description": "A CPU-only LLM lifecycle in one repository — PubMedQA pipeline, Qwen3-0.6B LoRA fine-tune, int8 quantization benchmark and loopback serving — with every metric committed as a reproducible report.",
       "publishedAt": "2026-12-26",
       "updatedAt": "2026-12-26",
+      "image": "/sovereign-ai-og.png",
       "clusters": [
         "evaluation",
         "data-quality",

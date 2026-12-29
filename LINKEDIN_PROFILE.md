@@ -151,6 +151,10 @@ Then add, in this order: `Prompt Engineering · LangChain · LangGraph · Retrie
 - **Sovereign AI:** `https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-og.png` (1200×630) · local file `public/sovereign-ai-og.png`
 - **TaxRecon:** `https://jatin-sharma-portfolio-ten.vercel.app/taxrecon-og.png` (1200×630) · local file `public/taxrecon-og.png`
 
+**TaxRecon Featured title/description (if LinkedIn lets you edit them):**
+- Title: `TaxRecon — engine-only GST reconciliation demo` (46 chars)
+- Description: `Deterministic T0–T2 matching for purchase registers vs GSTR-2B with source-row evidence, 39/39 synthetic gold pairs matched and no AI layer. Live demo and case study.` (166 chars)
+
 The case-study pages publish these as their Open Graph images, so adding the case-study URLs to Featured should populate the right previews automatically. If LinkedIn asks you to upload an image directly, upload the matching local file. Use the same images in Projects wherever LinkedIn exposes a media/image field; the case-study URL is the project link.
 
 ---

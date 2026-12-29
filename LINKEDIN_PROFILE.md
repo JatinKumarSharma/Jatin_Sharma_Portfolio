@@ -51,6 +51,7 @@ So I build agents with that discipline.
 • Agentic Financial Research Assistant — a deployed tool-calling research agent with multi-provider LLM support (Groq, Gemini, Ollama), minimum-sufficient tool selection and grounded answers.
 • Adaptive Customer Voice Interviewer — a LangGraph interviewer that generates the next question from what it has already learned, instead of following a fixed questionnaire, with structured evidence tracking, adaptive termination and a hosted demo link.
 • Sovereign AI — a local-first LLM lifecycle (PubMedQA data pipeline, evaluation harnesses, LoRA fine-tuning, int8 dynamic quantization, loopback-only HTTP server), with every claim backed by committed JSON reports and 77 offline tests in CI.
+• TaxRecon — an engine-only GST input-credit reconciliation demo: deterministic T0–T2 matching, reviewable buckets, source-row evidence and 39/39 synthetic gold pairs matched — no AI layer; live on Vercel.
 
 I'm looking for applied AI, agent-evaluation and data/evaluation engineering roles — and I'm open to collaborations where model quality and agent reliability matter.
 
@@ -113,6 +114,14 @@ Skills: Python · PyTorch · LoRA · Quantization · Evaluation
 Links: [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/sovereign-ai) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai)
 Image: [sovereign-ai-og.png](https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-og.png) (1200×630)
 
+### TaxRecon — engine-only reconciliation demo
+```
+An engine-only GST input-credit reconciliation demo: CSV/XLSX purchase-register and GSTR-2B JSON parsers, deterministic T0–T2 matching, reviewable buckets and source-row evidence, served by a stateless FastAPI Vercel Function and React/TypeScript SPA. Evaluated on a synthetic gold set: 39/39 expected register↔GSTR-2B pairs matched with precision 1.0, recall 1.0 and 0 false matches, enforced by a CI eval gate alongside 55 backend tests; the demo ledger reconciles 19 rows into 12 exceptions. No model is called — no diagnosis layer, persistence or auth; uploads are processed in memory (5 MB per file).
+Skills: Python · FastAPI · React · TypeScript · Vercel · Evaluation
+```
+Links: [GitHub](https://github.com/JatinKumarSharma/TaxRecon) · [Live demo](https://taxrecon-gamma.vercel.app) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/taxrecon)
+Image: [taxrecon-og.png](https://jatin-sharma-portfolio-ten.vercel.app/taxrecon-og.png) (1200×630)
+
 ---
 
 ## 5. Skills — pin these three
@@ -133,14 +142,16 @@ Then add, in this order: `Prompt Engineering · LangChain · LangGraph · Retrie
 2. **Case study: Adaptive Customer Voice Interviewer** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/customer-voice-interviewer`
 3. **Case study: Financial Analyst Agent** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/financial-analyst-agent`
 4. **Case study: Sovereign AI** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai`
-5. **Financial research assistant web app** — `https://financial-research-assistant-web.vercel.app`
-6. **Resume** — `https://github.com/JatinKumarSharma/Jatin_Sharma_Portfolio/raw/main/Jatin_Sharma_Resume.pdf`
+5. **Case study: TaxRecon — engine-only reconciliation demo** — `https://jatin-sharma-portfolio-ten.vercel.app/case-study/taxrecon`
+6. **Financial research assistant web app** — `https://financial-research-assistant-web.vercel.app`
+7. **Resume** — `https://github.com/JatinKumarSharma/Jatin_Sharma_Portfolio/raw/main/Jatin_Sharma_Resume.pdf`
 
 **Images for Featured links:**
 - **Adaptive Customer Voice Interviewer:** `https://jatin-sharma-portfolio-ten.vercel.app/customer-voice-og.png` (1200×630) · local file `public/customer-voice-og.png`
 - **Sovereign AI:** `https://jatin-sharma-portfolio-ten.vercel.app/sovereign-ai-og.png` (1200×630) · local file `public/sovereign-ai-og.png`
+- **TaxRecon:** `https://jatin-sharma-portfolio-ten.vercel.app/taxrecon-og.png` (1200×630) · local file `public/taxrecon-og.png`
 
-Both case-study pages publish these as their Open Graph images, so adding the case-study URLs to Featured should populate the right previews automatically. If LinkedIn asks you to upload an image directly, upload the matching local file. Use the same images in Projects wherever LinkedIn exposes a media/image field; the case-study URL is the project link.
+The case-study pages publish these as their Open Graph images, so adding the case-study URLs to Featured should populate the right previews automatically. If LinkedIn asks you to upload an image directly, upload the matching local file. Use the same images in Projects wherever LinkedIn exposes a media/image field; the case-study URL is the project link.
 
 ---
 
@@ -167,6 +178,7 @@ So I build agents the same way I evaluated models — with evidence, guardrails 
 1. Agentic Financial Research Assistant: a tool-calling research agent with multi-provider LLM support, grounded answers and deterministic source-backed charts.
 2. Adaptive Customer Voice Interviewer: a LangGraph interviewer that generates the next question from what it learned, with structured evidence tracking and a hosted demo link.
 3. Sovereign AI: a local-first LLM lifecycle with a deterministic PubMedQA pipeline, evaluation harnesses, LoRA fine-tuning and int8 quantization — every claim backed by committed JSON reports and 77 offline tests in CI.
+4. TaxRecon: an engine-only GST input-credit reconciliation demo — deterministic T0–T2 matching, reviewable buckets, source-row evidence and 39/39 synthetic gold pairs matched, with no AI layer; live on Vercel.
 
 I'm now open to applied AI, agent-evaluation and data/evaluation engineering roles, and to collaborations where reliability matters.
 
@@ -189,3 +201,5 @@ These phrases must be identical everywhere — resume, site, LinkedIn:
 - `90+/100`
 - `4/5 in both precision and productivity`
 - `reason, retrieve and act`
+- `engine-only` (with `no AI layer` / `no model is called`)
+- `39/39 expected pairs · precision 1.0 · recall 1.0 · 0 false matches` (synthetic gold set)

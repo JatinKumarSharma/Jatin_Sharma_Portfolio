@@ -51,7 +51,7 @@ Everything below is truthful given the work you described on 22 Nov 2026.
 
 ---
 
-## 4. Projects (two deployed, one in progress)
+## 4. Projects (three deployed, one local-first, one in progress)
 
 **Agentic Financial Research Assistant — shipped, deployed**
 [GitHub](https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/financial-research-assistant) · [Web app](https://financial-research-assistant-web.vercel.app)
@@ -78,6 +78,13 @@ Everything below is truthful given the work you described on 22 Nov 2026.
 - Fine-tuned Qwen3-0.6B with LoRA (r=8, 2,000 training examples, 1,146,880 trainable parameters, CPU-only), raising accuracy from 0.155 to 0.655 and macro F1 from 0.1234 to 0.419 on the frozen eval set — above the always-yes majority baseline (0.552 / 0.237) — and benchmarked int8 dynamic quantization at 1.64x faster p95 latency with the state dict shrinking from 1.52 GB to 1.22 GB.
 - Committed every claim as a reproducible JSON report — config, git commit, dataset digest and all 1,000 per-item predictions — backed by 77 offline tests in CI, and documented limitations plainly: zero maybe-recall by construction (no maybe labels in training), format-recovery-dominated gains, and single-seed single-run latency variance.
 - Tech: Python, PyTorch, LoRA, int8 dynamic quantization, pytest.
+
+**TaxRecon — engine-only Vercel demo, no AI layer yet**
+[GitHub](https://github.com/JatinKumarSharma/TaxRecon) · [Live demo](https://taxrecon-gamma.vercel.app) · [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/taxrecon)
+
+- Built an engine-only GST input-credit reconciliation demo: CSV/XLSX purchase-register and GSTR-2B JSON parsers, deterministic T0–T2 matching, reviewable buckets and source-row evidence, served by a stateless FastAPI Vercel Function and React/TypeScript SPA.
+- Evaluated on a synthetic gold set: 39/39 expected register↔GSTR-2B pairs matched with precision 1.0, recall 1.0 and 0 false matches, enforced by a CI eval gate alongside 55 backend tests; the demo ledger reconciles 19 rows into 12 exceptions.
+- Scoped honestly: no model is called and there is no diagnosis layer, persistence or auth; uploads are processed in memory with a 5 MB per-file limit and nothing is stored.
 
 **Currently building:** Research Operating System (hybrid RAG + MCP). Write-up and demo in progress.
 
@@ -142,6 +149,6 @@ Do not invent any of these. The four numbers you already have (4/5, 4/5, 100, 90
 2. **100 / 90+ are internal and client QA scores out of 100** — labeled as such everywhere.
 3. **Content Writer role kept** on both resume and site, reframed as the origin of your documentation and rubric-writing skill.
 4. Innodata role ended **20 Nov 2026** — shown as June 2024 – November 2026.
-5. **DOCX + PDF updated:** `Jatin_Sharma_Resume.docx` in the repo root carries the real project links, the verified financial-assistant wording, the Sovereign AI block, the one-line stance headline and the spacing fixes. `Jatin_Sharma_Resume.pdf` is exported from that same DOCX.
+5. **DOCX + PDF updated:** `Jatin_Sharma_Resume.docx` in the repo root carries the real project links, the verified financial-assistant wording, the Sovereign AI block, the TaxRecon block, the one-line stance headline and the spacing fixes. `Jatin_Sharma_Resume.pdf` is exported from that same DOCX.
 6. **LinkedIn kit aligned:** `LINKEDIN_PROFILE.md` uses the same identity and approved links.
 7. **Cover letter aligned:** `COVER_LETTER.md` uses the same positioning; replace only the company-specific paragraph and placeholders before sending.

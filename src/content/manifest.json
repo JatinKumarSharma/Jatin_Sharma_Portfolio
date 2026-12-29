@@ -111,6 +111,13 @@
       "description": "A local-first LLM lifecycle case study: fine-tune Qwen3-0.6B on PubMedQA, quantize it, and serve it on loopback — with every metric committed as a reproducible report.",
       "type": "Article",
       "image": "/sovereign-ai-og.png"
+    },
+    {
+      "path": "/case-study/taxrecon",
+      "title": "TaxRecon — Case Study | Jatin Sharma",
+      "description": "An engine-only GST input-credit reconciliation demo: deterministic T0–T2 matching that shows the rule, score, flags and source rows behind every line — with no AI layer.",
+      "type": "Article",
+      "image": "/taxrecon-og.png"
     }
   ],
   "entries": [

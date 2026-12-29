@@ -5,6 +5,8 @@ import {
   FINANCIAL_AGENT_LIVE_URL,
   PROJECTS_REPO_URL,
   SOVEREIGN_AI_REPO_URL,
+  TAXRECON_LIVE_URL,
+  TAXRECON_REPO_URL,
 } from "../../data/projectLinks";
 
 const projects = [
@@ -93,6 +95,35 @@ const projects = [
 
     // Internal case study route
     caseStudy: "/case-study/financial-analyst-agent",
+  },
+  {
+    id: "04",
+
+    type: "RECONCILIATION ENGINE",
+
+    title: "TaxRecon",
+
+    description:
+      "An engine-only GST input-credit reconciliation demo: CSV/XLSX purchase registers against GSTR-2B JSON, deterministic T0–T2 matching, reviewable buckets and source-row evidence. 39/39 synthetic gold pairs matched; no AI layer.",
+
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Deterministic T0–T2",
+      "Vercel",
+    ],
+
+    // Verified live hosted demo
+    link: TAXRECON_LIVE_URL,
+    status: "LIVE DEMO",
+
+    // Dedicated GitHub repository
+    github: TAXRECON_REPO_URL,
+
+    // Internal case study route
+    caseStudy: "/case-study/taxrecon",
   },
 ];
 

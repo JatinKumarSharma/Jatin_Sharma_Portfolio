@@ -29,3 +29,14 @@ export const SOVEREIGN_AI_EVAL_RUNS_URL =
 export function sovereignAiEvalReportUrl(file: string) {
   return `https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/sovereign-ai/eval-runs/${file}`;
 }
+
+export const TAXRECON_LIVE_URL = "https://taxrecon-gamma.vercel.app";
+
+export const TAXRECON_DEMO_URL = "https://taxrecon-gamma.vercel.app/demo";
+
+export const TAXRECON_RECONCILE_URL = "https://taxrecon-gamma.vercel.app/reconcile";
+
+export const TAXRECON_REPO_URL = "https://github.com/JatinKumarSharma/TaxRecon";
+
+export const TAXRECON_EVAL_REPORT_URL =
+  "https://github.com/JatinKumarSharma/TaxRecon/blob/master/evals/reports/engine-spike.json";

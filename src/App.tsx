@@ -14,6 +14,7 @@ import Contact from "./components/sections/Contact";
 import CaseStudy from "./components/sections/CaseStudy";
 import CustomerVoiceCaseStudy from "./components/sections/CustomerVoiceCaseStudy";
 import SovereignAiCaseStudy from "./components/sections/SovereignAiCaseStudy";
+import TaxReconCaseStudy from "./components/sections/TaxReconCaseStudy";
 import EvaluationFramework from "./components/sections/EvaluationFramework";
 import ContentPage from "./pages/ContentPage";
 import CollectionPage from "./pages/CollectionPage";
@@ -72,6 +73,7 @@ function App() {
           path="/case-study/sovereign-ai"
           element={<SovereignAiCaseStudy />}
         />
+        <Route path="/case-study/taxrecon" element={<TaxReconCaseStudy />} />
         <Route path="/evaluation-framework" element={<EvaluationFramework />} />
 
         <Route

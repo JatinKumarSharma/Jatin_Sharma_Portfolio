@@ -203,3 +203,55 @@ These phrases must be identical everywhere — resume, site, LinkedIn:
 - `reason, retrieve and act`
 - `engine-only` (with `no AI layer` / `no model is called`)
 - `39/39 expected pairs · precision 1.0 · recall 1.0 · 0 false matches` (synthetic gold set)
+
+---
+
+## 10. TaxRecon launch post
+
+Publish this after TaxRecon is added to Projects and Featured. Put external links in the first comment rather than the post body so reach is not suppressed.
+
+### Primary post (1,392 chars)
+
+```
+GST input-credit reconciliation is easy to demo and hard to trust.
+
+A purchase register and a GSTR-2B export almost never line up, and the difference decides whether an ITC claim is reviewable or dismissible.
+
+So I shipped TaxRecon, a live engine-only reconciliation demo.
+
+Upload a CSV/XLSX purchase register and a GSTR-2B JSON export. TaxRecon parses both, runs deterministic T0–T2 matching, and puts every line into a reviewable bucket: matched, matched with a tax-head diff, open, missing, ambiguous or RCM-excluded. Open any row and you see the rule, score, flags and the raw source rows behind it. Uploads are processed in memory for a single response and nothing is stored (5 MB per file).
+
+I evaluated it on a synthetic gold set: 50 cases, 39 expected register↔GSTR-2B pairs, and 39/39 matched with precision 1.0, recall 1.0 and 0 false matches. A CI eval gate enforces those thresholds alongside 55 backend tests. The synthetic October 2026 demo ledger reconciles 19 rows into 12 exceptions.
+
+The LLM diagnosis layer is the part I left out on purpose. I don't have a diagnosis gold set to evaluate it against yet, so shipping a model now would be an unmeasured claim. The engine-first path gives me the labels and pipeline to build that eval next.
+
+Live demo, case study and code are in the comments.
+
+If you work with GST input credits, which mismatch types are hardest to classify?
+```
+
+**First comment:**
+```
+Live demo: https://taxrecon-gamma.vercel.app/
+Case study: https://jatin-sharma-portfolio-ten.vercel.app/case-study/taxrecon
+Code: https://github.com/JatinKumarSharma/TaxRecon
+```
+
+### Shorter version (668 chars)
+
+```
+GST input-credit reconciliation is easy to demo and hard to trust.
+
+I shipped TaxRecon, an engine-only reconciliation demo: CSV/XLSX purchase register + GSTR-2B JSON in, deterministic T0–T2 matching, reviewable buckets and the rule, score, flags and raw source rows behind every line.
+
+On a synthetic gold set: 39/39 expected pairs matched with precision 1.0, recall 1.0 and 0 false matches; 55 backend tests and a CI eval gate keep it there. The demo ledger reconciles 19 rows into 12 exceptions.
+
+The LLM diagnosis layer is not built yet. I want a diagnosis gold set to evaluate it against first, so the engine ships alone.
+
+Live demo and case study in the comments.
+```
+
+**Posting notes:**
+- Attach a real screenshot of the `/demo` ledger with an evidence panel open; the next best option is the OG image `public/taxrecon-og.png` (1200×630).
+- Hashtags if wanted: `#AIEngineering #Evaluation #GST #TaxTech #Python`
+- Do not lead with "no AI"; lead with the reconciliation trust problem and let the scope honesty land in context.

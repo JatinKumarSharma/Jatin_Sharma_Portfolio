@@ -13,6 +13,35 @@ const projects = [
   {
     id: "01",
 
+    type: "RECONCILIATION ENGINE",
+
+    title: "TaxRecon",
+
+    description:
+      "An engine-only GST input-credit reconciliation demo: CSV/XLSX purchase registers against GSTR-2B JSON, deterministic T0–T2 matching, reviewable buckets and source-row evidence. 39/39 synthetic gold pairs matched; no AI layer.",
+
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Deterministic T0–T2",
+      "Vercel",
+    ],
+
+    // Verified live hosted demo
+    link: TAXRECON_LIVE_URL,
+    status: "LIVE DEMO",
+
+    // Dedicated GitHub repository
+    github: TAXRECON_REPO_URL,
+
+    // Internal case study route
+    caseStudy: "/case-study/taxrecon",
+  },
+  {
+    id: "02",
+
     type: "LOCAL-FIRST ML",
 
     title: "Sovereign AI",
@@ -40,7 +69,7 @@ const projects = [
     caseStudy: "/case-study/sovereign-ai",
   },
   {
-    id: "02",
+    id: "03",
 
     type: "RESEARCH AGENT",
 
@@ -68,7 +97,7 @@ const projects = [
     caseStudy: "/case-study/customer-voice-interviewer",
   },
   {
-    id: "03",
+    id: "04",
 
     type: "AI APPLICATION",
 
@@ -86,7 +115,7 @@ const projects = [
       "OpenBB",
     ],
 
-    // Live deployed application
+    // Live deployed front-end web app
     link: FINANCIAL_AGENT_LIVE_URL,
     status: "LIVE",
 
@@ -95,35 +124,6 @@ const projects = [
 
     // Internal case study route
     caseStudy: "/case-study/financial-analyst-agent",
-  },
-  {
-    id: "04",
-
-    type: "RECONCILIATION ENGINE",
-
-    title: "TaxRecon",
-
-    description:
-      "An engine-only GST input-credit reconciliation demo: CSV/XLSX purchase registers against GSTR-2B JSON, deterministic T0–T2 matching, reviewable buckets and source-row evidence. 39/39 synthetic gold pairs matched; no AI layer.",
-
-    stack: [
-      "Python",
-      "FastAPI",
-      "React",
-      "TypeScript",
-      "Deterministic T0–T2",
-      "Vercel",
-    ],
-
-    // Verified live hosted demo
-    link: TAXRECON_LIVE_URL,
-    status: "LIVE DEMO",
-
-    // Dedicated GitHub repository
-    github: TAXRECON_REPO_URL,
-
-    // Internal case study route
-    caseStudy: "/case-study/taxrecon",
   },
 ];
 

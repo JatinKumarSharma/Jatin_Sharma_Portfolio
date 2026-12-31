@@ -1,8 +1,10 @@
 export const PROJECTS_REPO_URL =
   "https://github.com/JatinKumarSharma/Agentic_AI_Projects";
 
+// Front-end web app (the "front UI" we built); the /docs onRender link is the
+// API docs, not the UI.
 export const FINANCIAL_AGENT_LIVE_URL =
-  "https://financial-analyst-api-fw98.onrender.com/docs";
+  "https://financial-research-assistant-web.vercel.app";
 
 // Demo links only. Label them as demo links; do not add a LIVE badge or "runs on Render" wording.
 export const CUSTOMER_VOICE_RESEARCHER_URL =
